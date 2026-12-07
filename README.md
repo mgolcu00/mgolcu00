@@ -9,8 +9,7 @@
 <a href="https://rorosecurity.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quantum-dark.svg"><img src="assets/quantum-light.svg" width="100%" alt="Post-quantum messaging: hybrid X25519 and ML-KEM-768 key agreement, double ratchet, calls."></picture></a>
 
 Also here: [cortex](https://github.com/mgolcu00/cortex) answers questions from your Confluence pages and cites them,
-[SimpleClient](https://github.com/mgolcu00/SimpleClient) is a small Java HTTP client, and
-[cpp-dersleri](https://github.com/mgolcu00/cpp-dersleri) is a C++ course in Turkish.
+and [SimpleClient](https://github.com/mgolcu00/SimpleClient) is a small Java HTTP client.
 
 Make free images at [freeimage.dev](https://freeimage.dev). If my open source work saves you time,
 you can [sponsor it](https://github.com/sponsors/mgolcu00).
