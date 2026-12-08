@@ -6,7 +6,7 @@
 
 <a href="https://github.com/mgolcu00/rigbrew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rigbrew-dark.svg"><img src="assets/rigbrew-light.svg" width="100%" alt="rigbrew: picks the lightest model version that fits your Mac and passes the quality bar."></picture></a>
 
-<a href="https://github.com/mgolcu00/pqmsg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pqmsg-dark.svg"><img src="assets/pqmsg-light.svg" width="100%" alt="pqmsg: post-quantum messaging you run yourself. X25519 and ML-KEM-768 on every key exchange, a 1.1 MB server binary, 12,000 messages a second."></picture></a>
+<a href="https://github.com/mgolcu00/pqmsg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pqmsg-dark.svg"><img src="assets/pqmsg-light.svg" width="100%" alt="pqmsg: post-quantum messaging you run yourself. Elliptic curves, lattices and codes in every session; a 1.2 MB server binary, 10,000 messages a second."></picture></a>
 
 <a href="https://rorosecurity.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quantum-dark.svg"><img src="assets/quantum-light.svg" width="100%" alt="Post-quantum messaging: hybrid X25519 and ML-KEM-768 key agreement, double ratchet, calls."></picture></a>
 

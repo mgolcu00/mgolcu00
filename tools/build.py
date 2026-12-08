@@ -228,11 +228,11 @@ def rigbrew(c, s):
 def pqmsg(c, s):
     out = []
     out.append(left(c, "pqmsg",
-                    ["Post-quantum messaging you run yourself.", "X25519 and ML-KEM-768 on every key exchange."],
+                    ["Post-quantum messaging you run yourself.", "Curves, lattices and codes in every session."],
                     f"{count(s.get('mgolcu00/pqmsg', 0))}    MIT or Apache-2.0    Rust"))
     mb = 40  # px per MB
     y = 30
-    rows = [(1.1, "pqmsgd, one static binary, 1.1 MB", True), (4.5, "Docker image with the demo, 4.5 MB", False)]
+    rows = [(1.2, "pqmsgd, one static binary, 1.2 MB", True), (5.0, "Docker image with the demo, 5 MB", False)]
     for i, (size, label, solid) in enumerate(rows):
         yy = y + i * 24
         w = size * mb
@@ -242,7 +242,7 @@ def pqmsg(c, s):
             out.append(f'<rect x="{X0 + .75}" y="{yy + .75}" width="{w - 1.5:.1f}" height="12.5" fill="none" stroke="{c["ink"]}" stroke-width="1.5"/>')
         t, _ = text(label, X0 + w + 12, yy + 12, 13.5, c["ink"] if solid else c["muted"], wght=560 if solid else 440)
         out.append(t)
-    out.append(figure(c, "12,000", "messages a second, end to end, one laptop", X0, y + 92))
+    out.append(figure(c, "10,000", "messages a second, end to end, one laptop", X0, y + 92))
     return "".join(out)
 
 
@@ -280,7 +280,7 @@ def main():
     write("freeimage-local", 150, lambda c: freeimage(c, s), "freeimage-local: 10.5 GB of weights streamed through 6 GB of VRAM, 12.6 s per 1024 by 1024 image.")
     write("videoturko", 150, lambda c: videoturko(c, s), "VideoTurko: 209 frames of video on a 4 GB GTX 1050 Ti, 3.7 GB peak.")
     write("rigbrew", 150, lambda c: rigbrew(c, s), "rigbrew: picks the lightest model version that fits your Mac and passes the quality bar.")
-    write("pqmsg", 150, lambda c: pqmsg(c, s), "pqmsg: post-quantum messaging you run yourself. A 1.1 MB server binary, a 4.5 MB Docker image, 12,000 messages a second.")
+    write("pqmsg", 150, lambda c: pqmsg(c, s), "pqmsg: post-quantum messaging you run yourself. Elliptic curves, lattices and codes in every session; a 1.2 MB server, 10,000 messages a second.")
     write("quantum", 156, lambda c: quantum(c, s), "Post-quantum messaging: hybrid X25519 and ML-KEM-768 key agreement, double ratchet, calls.")
 
 
