@@ -100,7 +100,7 @@ def hatch(id_, color):
 def stars():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     token = os.environ.get("GITHUB_TOKEN")
-    for repo in ("mgolcu00/freeimage-local", "mgolcu00/rigbrew", "mgolcu00/pqmsg", "alexturkey/VideoTurko"):
+    for repo in ("mgolcu00/freeimage-local", "mgolcu00/rigbrew", "mgolcu00/pqmsg", "mgolcu00/askzip", "alexturkey/VideoTurko"):
         try:
             req = urllib.request.Request(f"https://api.github.com/repos/{repo}")
             if token:
@@ -246,6 +246,29 @@ def pqmsg(c, s):
     return "".join(out)
 
 
+def askzip(c, s):
+    out = []
+    out.append(left(c, "askzip",
+                    ["A folder in one file, smaller than a zip,", "that answers questions without unpacking."],
+                    f"{count(s.get('mgolcu00/askzip', 0))}    MIT or Apache-2.0    Rust"))
+    px = 230 / 6.13  # px per MB, zip fills 230
+    y = 30
+    t, _ = text("zip -9", X0, y + 12, 13.5, c["muted"], wght=440)
+    out.append(t)
+    out.append(f'<rect x="{X0 + 70}" y="{y}" width="{6.13 * px:.1f}" height="14" fill="{c["rule"]}"/>')
+    t, _ = text("6.1 MB", X0 + 70 + 6.13 * px + 10, y + 12, 13.5, c["muted"], wght=440)
+    out.append(t)
+    y += 24
+    t, _ = text("askzip", X0, y + 12, 13.5, c["ink"], wght=600)
+    out.append(t)
+    out.append(f'<rect x="{X0 + 70}" y="{y}" width="{3.85 * px - 1.5:.1f}" height="14" fill="{c["fill"]}"/>')
+    out.append(f'<rect x="{X0 + 70 + 3.85 * px:.1f}" y="{y}" width="{1.77 * px:.1f}" height="14" fill="{c["soft"]}"/>')
+    t, _ = text("5.6 MB, searchable", X0 + 70 + 5.62 * px + 10, y + 12, 13.5, c["ink"], wght=560)
+    out.append(t)
+    out.append(figure(c, "93%", "of questions answered in the top 5, offline", X0, y + 68))
+    return "".join(out)
+
+
 def quantum(c, s):
     out = []
     out.append(left(c, "Post-quantum messaging",
@@ -281,6 +304,7 @@ def main():
     write("videoturko", 150, lambda c: videoturko(c, s), "VideoTurko: 209 frames of video on a 4 GB GTX 1050 Ti, 3.7 GB peak.")
     write("rigbrew", 150, lambda c: rigbrew(c, s), "rigbrew: picks the lightest model version that fits your Mac and passes the quality bar.")
     write("pqmsg", 150, lambda c: pqmsg(c, s), "pqmsg: post-quantum messaging you run yourself. Elliptic curves, lattices and codes in every session; a 1.2 MB server, 10,000 messages a second.")
+    write("askzip", 150, lambda c: askzip(c, s), "askzip: 15.6 MB of Wikipedia in 5.6 MB with a search index, smaller than zip; 93% of questions answered in the top 5.")
     write("quantum", 156, lambda c: quantum(c, s), "Post-quantum messaging: hybrid X25519 and ML-KEM-768 key agreement, double ratchet, calls.")
 
 
